@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>УРЛАН — Дүрслэх урлагийн бүтээл унших ба хөгжүүлэх талбар</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Serif:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Noto Serif', 'serif'],
+          },
+          colors: {
+            parchment: '#FAF6EE',
+            cream: '#F3ECE0',
+            terracotta: '#B84A39',
+            ochre: '#C88A2E',
+            gold: '#D9A036',
+            ink: '#24201D',
+            muted: '#665E57',
+            emeraldArt: '#2E6F5E',
+            lapis: '#2A4B7C',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF6EE;
+      color: #24201D;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(217, 160, 54, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(184, 74, 57, 0.08) 0%, transparent 45%);
+    }
+
+    /* Уламжлалт Монгол алхан хээний хүрээ */
+    .mongol-border-top {
+      height: 8px;
+      background-image: url("data:image/svg+xml,%3Csvg width='40' height='8' viewBox='0 0 40 8' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 7h8V1h12v6h12V1h8' fill='none' stroke='%23C88A2E' stroke-width='1.6' stroke-opacity='0.65'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+    }
+
+    .card-atelier {
+      background: rgba(255, 253, 249, 0.94);
+      border: 1px solid rgba(200, 138, 46, 0.28);
+      box-shadow: 0 10px 28px -8px rgba(36, 32, 29, 0.08);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #B84A39 0%, #9A3829 100%);
+      transition: all 0.2s ease;
+    }
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px -4px rgba(184, 74, 57, 0.45);
+    }
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #D9A036 0%, #B87D1E 100%);
+      transition: all 0.2s ease;
+    }
+    .btn-gold:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px -4px rgba(200, 138, 46, 0.45);
+    }
+
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+    .animate-pulse-soft {
+      animation: pulseSoft 1.8s infinite ease-in-out;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; }
+      .print-only-card {
+        box-shadow: none !important;
+        border: 2px solid #C88A2E !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-amber-200 selection:text-ink">
+
+  <!-- Дээд уламжлалт хээ -->
+  <div class="mongol-border-top w-full no-print"></div>
+
+  <!-- Толгой хэсэг (Header) -->
+  <header class="sticky top-0 z-30 bg-[#FAF6EE]/95 backdrop-blur-md border-b border-amber-900/15 no-print">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-terracotta to-ochre flex items-center justify-center text-white shadow-sm shrink-0">
+          <!-- Уламжлалт бийр ба хээ дүрс -->
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18.37 2.63 14 7l-1.59-1.59a2 2 0 0 0-2.82 0L8 7l9 9 1.59-1.59a2 2 0 0 0 0-2.82L17 10l4.37-4.37a2.12 2.12 0 1 0-3-3Z"/>
+            <path d="M9 8c-2 3-4 3.5-7 4l8 10c2-1 6-5 6-7"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <h1 class="font-serif font-bold text-lg sm:text-xl tracking-tight text-ink">УРЛАН</h1>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300">QR Урлаг</span>
+          </div>
+          <p class="text-xs text-muted truncate max-w-[180px] sm:max-w-xs">Дүрслэх урлагийн цахим урлан</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="openQrModal()" class="px-3 py-2 rounded-xl bg-ink text-parchment hover:bg-stone-800 text-xs sm:text-sm font-medium flex items-center gap-1.5 shadow-sm transition">
+          <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>
+            <path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/>
+          </svg>
+          <span>QR код</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 3 Алхамт явцын мөр (Stepper) -->
+    <div id="studentStepperBar" class="max-w-3xl mx-auto px-4 pb-3 pt-1">
+      <div class="grid grid-cols-3 gap-2">
+        <button id="stepTab1" onclick="goToStep(1)" class="step-tab flex flex-col sm:flex-row items-center justify-center gap-1.5 py-2 px-2 rounded-xl border text-xs sm:text-sm font-semibold transition">
+          <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold step-badge">1</span>
+          <span class="text-center leading-tight">Бүтээл унших</span>
+        </button>
+        <button id="stepTab2" onclick="goToStep(2)" class="step-tab flex flex-col sm:flex-row items-center justify-center gap-1.5 py-2 px-2 rounded-xl border text-xs sm:text-sm font-semibold transition">
+          <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold step-badge">2</span>
+          <span class="text-center leading-tight">Зурах &amp; Үнэлгээ</span>
+        </button>
+        <button id="stepTab3" onclick="goToStep(3)" class="step-tab flex flex-col sm:flex-row items-center justify-center gap-1.5 py-2 px-2 rounded-xl border text-xs sm:text-sm font-semibold transition">
+          <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold step-badge">3</span>
+          <span class="text-center leading-tight">Миний даалгавар</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Мэдэгдлийн хайрцаг (Custom Toast / Message Box - alert() ашиглахгүй) -->
+  <div id="toastBanner" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 hidden max-w-md w-[92%] px-4 py-3 rounded-2xl shadow-xl border text-sm font-medium flex items-center justify-between gap-3 transition-all">
+    <span id="toastText"></span>
+    <button onclick="hideToast()" class="text-xs opacity-75 hover:opacity-100 font-bold px-2 py-1">Хаах</button>
+  </div>
+
+  <!-- Үндсэн агуулга -->
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-5 space-y-6">
+
+    <!-- ========================================================= -->
+    <!-- АЛХАМ 1: БҮТЭЭЛ УНШИХ БА ӨӨРИЙН ҮНЭЛГЭЭ                  -->
+    <!-- ========================================================= -->
+    <section id="step1Section" class="space-y-5">
+      <div class="card-atelier rounded-2xl p-5 sm:p-6 space-y-5">
+        <!-- Зургийн нэр ба Төрөл -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="artworkTitle" class="block text-sm font-bold text-ink mb-1.5">Зургийн нэр <span class="text-terracotta">*</span></label>
+            <input id="artworkTitle" type="text" placeholder="Жишээ: Азарганы ноцолдоон" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-amber-900/20 focus:border-terracotta focus:ring-2 focus:ring-terracotta/20 outline-none text-sm" />
+          </div>
+          <div>
+            <label for="artworkGenre" class="block text-sm font-bold text-ink mb-1.5">Зургийн төрөл <span class="text-terracotta">*</span></label>
+            <select id="artworkGenre" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-amber-900/20 focus:border-terracotta focus:ring-2 focus:ring-terracotta/20 outline-none text-sm">
+              <option value="Хөрөг зураг">Хөрөг зураг</option>
+              <option value="Байгалийн зураг">Байгалийн зураг</option>
+              <option value="Аж байдлын зураг" selected>Аж байдлын зураг</option>
+              <option value="Түүхэн зураг">Түүхэн зураг</option>
+              <option value="Бэлгэдлийн зураг">Бэлгэдлийн зураг</option>
+              <option value="Бусад">Бусад төрөл</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 4 Унших үзүүлэлт -->
+        <div class="space-y-4">
+          <div class="p-3.5 rounded-xl bg-cream/60 border border-amber-900/10">
+            <label for="fieldFigures" class="flex items-center justify-between text-sm font-bold text-ink mb-1">
+              <span>1. Дүр дүрслэл</span>
+              <span class="text-[11px] font-normal text-muted">Хэн, юу дүрслэгдсэн бэ? Хөдөлгөөн, хувцас, царай төрх</span>
+            </label>
+            <textarea id="fieldFigures" rows="2" placeholder="Зураг дээрх гол ба туслах дүрүүд, тэдний хөдөлгөөн, сэтгэл хөдлөлийг бичнэ үү..." class="w-full px-3 py-2 rounded-xl bg-white border border-amber-900/15 focus:border-terracotta focus:ring-2 focus:ring-terracotta/20 outline-none text-sm"></textarea>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-cream/60 border border-amber-900/10">
+            <label for="fieldColor" class="flex items-center justify-between text-sm font-bold text-ink mb-1">
+              <span>2. Өнгө ба гэрэл</span>
+              <span class="text-[11px] font-normal text-muted">Дулаан, хүйтэн өнгө, гэрэл сүүдрийн ялгарал</span>
+            </label>
+            <textarea id="fieldColor" rows="2" placeholder="Ямар өнгөнүүд давамгайлж байна вэ? Гэрэл хаанаас тусаж, ямар уур амьсгал бүрдүүлсэн бэ?" class="w-full px-3 py-2 rounded-xl bg-white border border-amber-900/15 focus:border-terracotta focus:ring-2 focus:ring-terracotta/20 outline-none text-sm"></textarea>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-cream/60 border border-amber-900/10">
+            <label for="fieldComposition" class="flex items-center justify-between text-sm font-bold text-ink mb-1">
+              <span>3. Зохиомж</span>
+              <span class="text-[11px] font-normal text-muted">Наана, цаана байрлал, тэнцвэр, гол цэг</span>
+            </label>
+            <textarea id="fieldComposition" rows="2" placeholder="Гол дүр хаана байрласан бэ? Наана болон алсад юу харагдаж, нүдийг хааш хөтөлж байна вэ?" class="w-full px-3 py-2 rounded-xl bg-white border border-amber-900/15 focus:border-terracotta focus:ring-2 focus:ring-terracotta/20 outline-none text-sm"></textarea>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-cream/60 border border-amber-900/10">
+            <label for="fieldMeaning" class="flex items-center justify-between text-sm font-bold text-ink mb-1">
+              <span>4. Утга санаа</span>
+              <span class="text-[11px] font-normal text-muted">Зураачийн илэрхийлэхийг хүссэн гол санаа, мэдрэмж</span>
+            </label>
+            <textarea id="fieldMeaning" rows="2" placeholder="Энэ бүтээл чамд ямар мэдрэмж төрүүлэв? Зураач бидэнд юуг ойлгуулахыг зорьсон бэ?" class="w-full px-3 py-2 rounded-xl bg-white border border-amber-900/15 focus:border-terracotta focus:ring-2 focus:ring-terracotta/20 outline-none text-sm"></textarea>
+          </div>
+        </div>
+
+        <button id="btnAnalyzeArt" onclick="analyzeArtworkWithAI()" class="btn-primary w-full py-3.5 px-5 rounded-xl text-white font-bold text-sm sm:text-base shadow-md flex items-center justify-center gap-2">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4Z"/><path d="M16 14H8a4 4 0 0 0-4 4v2h16v-2a4 4 0 0 0-4-4Z"/>
+          </svg>
+          <span>AI Багшаас зөвлөгөө авах</span>
+        </button>
+      </div>
+
+      <!-- AI Багшийн зөвлөгөөний үр дүн -->
+      <div id="step1AiResult" class="hidden card-atelier rounded-2xl p-5 sm:p-6 space-y-4 border-l-4 border-l-ochre">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-8 h-8 rounded-full bg-amber-100 text-ochre flex items-center justify-center font-bold">🎨</span>
+            <div>
+              <h4 class="font-serif font-bold text-base sm:text-lg text-ink">AI Багшийн зөвлөгөө</h4>
+              <p class="text-xs text-muted">Чиний бүтээл уншсан тэмдэглэлд өгсөн дүгнэлт</p>
+            </div>
+          </div>
+          <span id="step1AiScoreBadge" class="px-3 py-1 rounded-full bg-amber-100 text-amber-950 text-xs font-bold border border-amber-300"></span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="p-4 rounded-xl bg-emerald-50/90 border border-emerald-200">
+            <h5 class="text-xs font-bold uppercase tracking-wider text-emeraldArt mb-1.5 flex items-center gap-1.5">
+              <span>✨ Сайн тал</span>
+            </h5>
+            <p id="step1Strengths" class="text-sm text-ink leading-relaxed"></p>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-50/90 border border-amber-200">
+            <h5 class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1.5 flex items-center gap-1.5">
+              <span>💡 Сайжруулах тал</span>
+            </h5>
+            <p id="step1Improvements" class="text-sm text-ink leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- Өөрийн үнэлгээний хэсэг (Self-Assessment) -->
+        <div class="pt-4 border-t border-amber-900/10 space-y-4">
+          <div>
+            <h4 class="font-serif font-bold text-base sm:text-lg text-ink">Өөрийн үнэлгээ</h4>
+            <p class="text-xs sm:text-sm text-muted">AI зөвлөгөөг уншсаны дараа чи өөрийн бүтээл уншсан чадвараа хэрхэн үнэлж байна вэ?</p>
+          </div>
+
+          <!-- Од сонгох -->
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-semibold text-muted mr-1">Миний үнэлгээ:</span>
+            <div id="selfStarsContainer" class="flex items-center gap-1.5">
+              <button type="button" onclick="setSelfRating(1)" class="self-star-btn w-10 h-10 rounded-xl border border-amber-300 bg-white text-lg flex items-center justify-center transition" data-val="1">⭐</button>
+              <button type="button" onclick="setSelfRating(2)" class="self-star-btn w-10 h-10 rounded-xl border border-amber-300 bg-white text-lg flex items-center justify-center transition" data-val="2">⭐</button>
+              <button type="button" onclick="setSelfRating(3)" class="self-star-btn w-10 h-10 rounded-xl border border-amber-300 bg-white text-lg flex items-center justify-center transition" data-val="3">⭐</button>
+              <button type="button" onclick="setSelfRating(4)" class="self-star-btn w-10 h-10 rounded-xl border border-amber-300 bg-white text-lg flex items-center justify-center transition" data-val="4">⭐</button>
+              <button type="button" onclick="setSelfRating(5)" class="self-star-btn w-10 h-10 rounded-xl border border-amber-300 bg-white text-lg flex items-center justify-center transition" data-val="5">⭐</button>
+            </div>
+            <span id="selfRatingText" class="text-xs font-bold text-terracotta ml-1">4 / 5 од</span>
+          </div>
+
+          <!-- Шалгуур сонголтууд -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
+            <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white border border-amber-900/15 cursor-pointer">
+              <input type="checkbox" class="self-check w-4 h-4 accent-terracotta rounded" value="Зургийн гол дүр ба үйл явдлыг зөв тодорхойлсон" checked />
+              <span>Гол дүр, үйл явдлыг зөв тодорхойлсон</span>
+            </label>
+            <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white border border-amber-900/15 cursor-pointer">
+              <input type="checkbox" class="self-check w-4 h-4 accent-terracotta rounded" value="Өнгө ба гэрлийн уур амьсгалыг тайлбарласан" checked />
+              <span>Өнгө, гэрлийн нөлөөг тайлбарласан</span>
+            </label>
+            <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white border border-amber-900/15 cursor-pointer">
+              <input type="checkbox" class="self-check w-4 h-4 accent-terracotta rounded" value="Зохиомжийн байрлалыг ажигласан" />
+              <span>Зохиомжийн байрлалыг ажигласан</span>
+            </label>
+            <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white border border-amber-900/15 cursor-pointer">
+              <input type="checkbox" class="self-check w-4 h-4 accent-terracotta rounded" value="Бүтээлийн утга санааг өөрийн үгээр бичсэн" />
+              <span>Утга санааг өөрийн үгээр илэрхийлсэн</span>
+            </label>
+          </div>
+
+          <div>
+            <label for="selfReflectionNote" class="block text-xs font-semibold text-muted mb-1">Өөртөө өгөх дүгнэлт (Заавал биш):</label>
+            <input id="selfReflectionNote" type="text" placeholder="Жишээ: Дараагийн удаа зохиомжийн талаар илүү дэлгэрэнгүй бичнэ." class="w-full px-3.5 py-2 rounded-xl bg-white border border-amber-900/15 text-sm outline-none focus:border-terracotta" />
+          </div>
+
+          <button onclick="completeStep1AndProceed()" class="btn-gold w-full py-3.5 px-5 rounded-xl text-white font-bold text-sm sm:text-base shadow-md flex items-center justify-center gap-2">
+            <span>Өөрийн үнэлгээг хадгалаад 2-р алхам руу орох</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path d="M5 12h14M13 5l7 7-7 7"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- АЛХАМ 2: ГОЛ ДҮРИЙГ ЗУРАХ, AI 2 ОД 1 ХҮСЭЛ БА НАЙЗЫН ОНОО  -->
+    <!-- ========================================================= -->
+    <section id="step2Section" class="hidden space-y-5">
+      <div class="card-atelier rounded-2xl p-5 sm:p-6 space-y-5">
+        <div class="border-b border-amber-900/10 pb-3.5">
+          <div class="flex items-center gap-2 text-terracotta font-bold text-xs uppercase tracking-wider mb-1">
+            <span>Алхам 2 / 3</span>
+            <span>•</span>
+            <span>Бүтээлч зураглал ба Үнэлгээ</span>
+          </div>
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-ink">Зургийн гол дүрийг дүрслэн зурах</h3>
+          <p class="text-sm text-muted mt-1">
+            <span id="step2ArtworkReminder" class="font-semibold text-ink">Сонгосон бүтээлийн</span> гол дүрийг цаасан дээр өөрийнхөөрөө дүрслэн зурж, утсаараа зургийг нь дарж оруулна уу.
+          </p>
+        </div>
+
+        <!-- Зураг дарах / оруулах талбар -->
+        <div class="space-y-3">
+          <label for="drawingInput" class="block cursor-pointer rounded-2xl border-2 border-dashed border-ochre/60 bg-cream/50 hover:bg-amber-50/80 p-6 text-center transition">
+            <div id="uploadPlaceholder" class="space-y-2">
+              <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-100 text-terracotta flex items-center justify-center">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                  <circle cx="12" cy="13" r="4"/>
+                </svg>
+              </div>
+              <p class="font-bold text-sm sm:text-base text-ink">Зургийнхаа фото зургийг дарах эсвэл сонгох</p>
+              <p class="text-xs text-muted">Гар утасны камер нээх болон зургийн цомгоос оруулах боломжтой</p>
+            </div>
+
+            <div id="drawingPreviewWrapper" class="hidden space-y-3">
+              <img id="drawingPreviewImg" src="" alt="Сурагчийн зурсан зураг" class="max-h-72 mx-auto rounded-xl shadow-md object-contain border border-amber-900/20 bg-white" />
+              <span class="inline-block px-3 py-1 rounded-full bg-white text-xs font-semibold text-terracotta border border-amber-900/15">Өөр зураг дахин дарах / солих</span>
+            </div>
+          </label>
+          <input id="drawingInput" type="file" accept="image/*" capture="environment" class="hidden" onchange="handleDrawingUpload(event)" />
+        </div>
+
+        <button id="btnEvaluateDrawing" onclick="evaluateDrawingWithAI()" class="btn-primary w-full py-3.5 px-5 rounded-xl text-white font-bold text-sm sm:text-base shadow-md flex items-center justify-center gap-2">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+          <span>AI-аар зургаа дүгнүүлэх (2 Од, 1 Хүсэл)</span>
+        </button>
+      </div>
+
+      <!-- AI 2 Од, 1 Хүсэл дүгнэлт -->
+      <div id="step2AiResult" class="hidden card-atelier rounded-2xl p-5 sm:p-6 space-y-4 border-l-4 border-l-emeraldArt">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div>
+            <h4 class="font-serif font-bold text-lg sm:text-xl text-ink">AI Урлагийн Дүгнэлт: 2 Од, 1 Хүсэл</h4>
+            <p class="text-xs text-muted">Чиний зурсан гол дүрийн онцлог ба хөгжүүлэх санал</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-emerald-100 text-emeraldArt text-xs font-bold">2 ⭐ + 1 🌠</span>
+        </div>
+
+        <div class="space-y-3">
+          <div class="p-4 rounded-xl bg-amber-50/90 border border-amber-200 flex items-start gap-3">
+            <span class="text-2xl shrink-0">⭐</span>
+            <div>
+              <h5 class="text-xs font-bold uppercase tracking-wider text-amber-900">1-р Од — Сайн тал</h5>
+              <p id="aiStar1" class="text-sm text-ink mt-0.5 leading-relaxed"></p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-amber-50/90 border border-amber-200 flex items-start gap-3">
+            <span class="text-2xl shrink-0">⭐</span>
+            <div>
+              <h5 class="text-xs font-bold uppercase tracking-wider text-amber-900">2-р Од — Онцлох давуу тал</h5>
+              <p id="aiStar2" class="text-sm text-ink mt-0.5 leading-relaxed"></p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-sky-50/90 border border-sky-200 flex items-start gap-3">
+            <span class="text-2xl shrink-0">🌠</span>
+            <div>
+              <h5 class="text-xs font-bold uppercase tracking-wider text-lapis">1 Хүсэл — Сайжруулах санал</h5>
+              <p id="aiWish1" class="text-sm text-ink mt-0.5 leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Найздаа утсаа өгөх — Найзын үнэлгээний хэсэг -->
+      <div id="peerReviewCard" class="hidden card-atelier rounded-2xl p-5 sm:p-6 space-y-4 border-2 border-lapis/30 bg-gradient-to-br from-white to-sky-50/50">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-lapis text-white text-xs font-bold mb-1.5">
+              🤝 Найзын үнэлгээний горим
+            </span>
+            <h4 class="font-serif font-bold text-lg sm:text-xl text-ink">Найздаа утсаа өгч оноо аваарай!</h4>
+            <p class="text-xs sm:text-sm text-muted mt-0.5">Хажуудаа суугаа найздаа утсаа дамжуулаад зурсан зургаа үнэлүүлээрэй.</p>
+          </div>
+        </div>
+
+        <div id="peerFormArea" class="space-y-4">
+          <div>
+            <label for="friendNameInput" class="block text-xs font-bold text-ink mb-1">Үнэлгээ өгч буй найзын нэр <span class="text-terracotta">*</span></label>
+            <input id="friendNameInput" type="text" placeholder="Жишээ: Б.Тэмүүлэн" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 focus:border-lapis outline-none text-sm" />
+          </div>
+
+          <!-- 1-10 оноо сонгох -->
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="text-xs font-bold text-ink">Найзын өгөх оноо (1–10):</label>
+              <span id="friendScoreDisplay" class="text-sm font-extrabold text-lapis bg-sky-100 px-2.5 py-0.5 rounded-lg">9 / 10 оноо</span>
+            </div>
+            <div id="friendScoreButtons" class="grid grid-cols-5 sm:grid-cols-10 gap-1.5">
+              <!-- JS-ээр 1-10 товч үүснэ -->
+            </div>
+          </div>
+
+          <!-- Урмын тэмдэг (Badges) -->
+          <div>
+            <label class="block text-xs font-bold text-ink mb-1.5">Найздаа өгөх урмын тэмдэг сонгох:</label>
+            <div id="peerBadgesContainer" class="flex flex-wrap gap-2">
+              <button type="button" onclick="togglePeerBadge(this)" class="peer-badge px-3 py-1.5 rounded-full text-xs font-semibold border border-sky-300 bg-sky-100 text-lapis transition" data-selected="true">🎨 Уран сэтгэмжтэй</button>
+              <button type="button" onclick="togglePeerBadge(this)" class="peer-badge px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-200 bg-white text-muted transition" data-selected="false">🌈 Өнгөний зохицол сайн</button>
+              <button type="button" onclick="togglePeerBadge(this)" class="peer-badge px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-200 bg-white text-muted transition" data-selected="false">✨ Дүр төрх тод</button>
+              <button type="button" onclick="togglePeerBadge(this)" class="peer-badge px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-200 bg-white text-muted transition" data-selected="false">👏 Маш хичээнгүй</button>
+            </div>
+          </div>
+
+          <div>
+            <label for="friendCommentInput" class="block text-xs font-bold text-ink mb-1">Найзын урмын үг / сэтгэгдэл:</label>
+            <textarea id="friendCommentInput" rows="2" placeholder="Найзынхаа зургийн юу нь чамд хамгийн их таалагдсан бэ?" class="w-full px-3.5 py-2 rounded-xl bg-white border border-slate-300 focus:border-lapis outline-none text-sm"></textarea>
+          </div>
+
+          <button onclick="savePeerReview()" class="w-full py-3.5 px-5 rounded-xl bg-lapis hover:bg-blue-900 text-white font-bold text-sm sm:text-base shadow-md transition">
+            Найзын үнэлгээг баталгаажуулах
+          </button>
+        </div>
+
+        <!-- Хадгалагдсан найзын үнэлгээ -->
+        <div id="peerSavedSummary" class="hidden p-4 rounded-xl bg-white border border-sky-200 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-lapis uppercase tracking-wider">Найзын үнэлгээ хадгалагдлаа</span>
+            <button onclick="editPeerReview()" class="text-xs text-muted underline hover:text-ink">Засах</button>
+          </div>
+          <div class="flex items-center justify-between">
+            <p class="font-bold text-sm text-ink">Үнэлсэн найз: <span id="savedFriendName" class="text-lapis"></span></p>
+            <span id="savedFriendScore" class="px-3 py-1 rounded-full bg-sky-100 text-lapis font-extrabold text-sm"></span>
+          </div>
+          <div id="savedFriendBadges" class="flex flex-wrap gap-1.5"></div>
+          <p id="savedFriendComment" class="text-sm text-muted italic"></p>
+
+          <div class="pt-2">
+            <button onclick="goToStep(3)" class="btn-gold w-full py-3.5 px-5 rounded-xl text-white font-bold text-sm sm:text-base shadow-md flex items-center justify-center gap-2">
+              <span>3-р алхам: Чадварт тохирсон даалгавар авах</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path d="M5 12h14M13 5l7 7-7 7"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- АЛХАМ 3: ЧАДВАРТ ТОХИРСОН ГЭРИЙН ДААЛГАВАР                 -->
+    <!-- ========================================================= -->
+    <section id="step3Section" class="hidden space-y-5">
+      <div class="card-atelier rounded-2xl p-5 sm:p-6 space-y-5">
+        <div class="border-b border-amber-900/10 pb-3.5">
+          <div class="flex items-center gap-2 text-terracotta font-bold text-xs uppercase tracking-wider mb-1">
+            <span>Алхам 3 / 3</span>
+            <span>•</span>
+            <span>Монголын хосгүй үнэт бүтээлүүд</span>
+          </div>
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-ink">Чадварт тохирсон гэрийн даалгавар</h3>
+          <p class="text-sm text-muted mt-1">
+            Чиний бүтээл уншсан байдал, зургийн <strong>"2 Од, 1 Хүсэл"</strong> болон найзын үнэлгээнд тулгуурлан Монголын хосгүй үнэт 5 бүтээлээс үлдсэн <strong>3 бүтээлийн</strong> аль нэгийг AI сонгон даалгавар өгнө.
+          </p>
+        </div>
+
+        <!-- 3 Хосгүй үнэт бүтээлийн танилцуулга карт (Зураггүй цэвэр загвар) -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <!-- 1. Талын айл -->
+          <div id="masterCard_talyn_ail" class="masterpiece-card rounded-2xl p-4 border border-amber-900/15 bg-white transition-all">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-ochre">Орон зай • Дулаан өнгө</span>
+            <h4 class="font-serif font-bold text-base text-ink mt-1">Талын айл</h4>
+            <p class="text-xs text-muted mt-1.5 leading-relaxed">Уудам тал нутаг, гэр ахуйн зохиомж, алслалт ба дулаан гэрлийг хөгжүүлэх бүтээл.</p>
+          </div>
+
+          <!-- 2. Балдан Гачин -->
+          <div id="masterCard_baldan_gachin" class="masterpiece-card rounded-2xl p-4 border border-amber-900/15 bg-white transition-all">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-terracotta">Хөрөг • Зан төрх</span>
+            <h4 class="font-serif font-bold text-base text-ink mt-1">Балдан Гачин</h4>
+            <p class="text-xs text-muted mt-1.5 leading-relaxed">Б.Шаравын уран хошин хэллэг, дүрийн сэтгэл хөдлөл, тод зураасыг хөгжүүлэх бүтээл.</p>
+          </div>
+
+          <!-- 3. Өвгөн хуурч -->
+          <div id="masterCard_uvgun_khuurch" class="masterpiece-card rounded-2xl p-4 border border-amber-900/15 bg-white transition-all">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-emeraldArt">Монгол зураг • Бэлгэдэл</span>
+            <h4 class="font-serif font-bold text-base text-ink mt-1">Өвгөн хуурч</h4>
+            <p class="text-xs text-muted mt-1.5 leading-relaxed">Ү.Ядамсүрэнгийн үндэсний хээ угалз, намбалаг дүр төрх, өнгөний нарийн зохицлыг суралцах бүтээл.</p>
+          </div>
+        </div>
+
+        <button id="btnGenerateHomework" onclick="generatePersonalizedHomework()" class="btn-primary w-full py-3.5 px-5 rounded-xl text-white font-bold text-sm sm:text-base shadow-md flex items-center justify-center gap-2">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+          </svg>
+          <span>Миний чадварт тохирсон даалгавар үүсгэх</span>
+        </button>
+      </div>
+
+      <!-- Сонгогдсон даалгавар ба Амжилтын хуудас -->
+      <div id="homeworkResultCard" class="hidden card-atelier print-only-card rounded-2xl p-5 sm:p-7 space-y-5 border-2 border-ochre">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-amber-900/15 pb-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-950 text-xs font-extrabold uppercase tracking-wider mb-1">
+              🏆 Хувийн хөгжлийн даалгавар
+            </span>
+            <h4 class="font-serif text-xl sm:text-2xl font-bold text-ink">
+              Сонгогдсон бүтээл: <span id="chosenMasterpieceName" class="text-terracotta"></span>
+            </h4>
+            <p class="text-xs text-muted mt-0.5" id="studentSummaryMeta"></p>
+          </div>
+          <span id="skillLevelBadge" class="self-start sm:self-center px-3.5 py-1.5 rounded-xl bg-emerald-100 text-emeraldArt text-xs font-bold border border-emerald-300"></span>
+        </div>
+
+        <!-- Яагаад энэ бүтээлийг сонгосон бэ? -->
+        <div class="p-4 rounded-xl bg-cream/80 border border-amber-900/10 space-y-1.5">
+          <h5 class="text-xs font-bold uppercase tracking-wider text-ochre">Яагаад энэ бүтээл чамд тохирсон бэ?</h5>
+          <p id="homeworkReason" class="text-sm text-ink leading-relaxed"></p>
+        </div>
+
+        <!-- Гэрт хийх алхамчилсан даалгавар -->
+        <div class="space-y-2.5">
+          <h5 class="font-serif font-bold text-base sm:text-lg text-ink">Гэрт хийх бүтээлч даалгавар:</h5>
+          <ol id="homeworkStepsList" class="space-y-2 text-sm text-ink list-decimal list-inside bg-white p-4 rounded-xl border border-amber-900/15"></ol>
+        </div>
+
+        <!-- Сурагчийн аяллын нэгдсэн хураангуй (Амжилтын карт) -->
+        <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-amber-50 to-orange-50/70 border border-amber-300/80 space-y-4">
+          <h5 class="text-xs font-extrabold uppercase tracking-wider text-terracotta">Миний хичээлийн амжилтын хуудас</h5>
+          
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
+            <div class="p-2.5 rounded-xl bg-white/90 border border-amber-900/10">
+              <div class="text-[11px] text-muted">Уншсан бүтээл</div>
+              <div id="summaryArtName" class="text-xs font-bold text-ink truncate mt-0.5">-</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-white/90 border border-amber-900/10">
+              <div class="text-[11px] text-muted">Өөрийн үнэлгээ</div>
+              <div id="summarySelfStars" class="text-xs font-bold text-ochre mt-0.5">-</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-white/90 border border-amber-900/10">
+              <div class="text-[11px] text-muted">Найзын оноо</div>
+              <div id="summaryPeerScore" class="text-xs font-bold text-lapis mt-0.5">-</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-white/90 border border-amber-900/10">
+              <div class="text-[11px] text-muted">Гэрийн даалгавар</div>
+              <div id="summaryMasterpiece" class="text-xs font-bold text-terracotta mt-0.5">-</div>
+            </div>
+          </div>
+
+          <!-- Бүтээл уншсан тэмдэглэл ба Зурсан зураг -->
+          <div class="w-full pt-1">
+            <div class="w-full p-4 sm:p-5 rounded-xl bg-white/95 border border-amber-900/15 space-y-3.5 shadow-2xs">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-900/10 pb-2.5">
+                <div>
+                  <h6 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-ink">📖 Бүтээл уншсан тэмдэглэл</h6>
+                  <p id="summaryArtTitleAndGenre" class="text-xs sm:text-sm font-semibold text-terracotta mt-0.5">-</p>
+                </div>
+                <span id="summaryArtGenreBadge" class="text-xs font-semibold px-3 py-1 rounded-full bg-amber-100/80 text-amber-950 border border-amber-300/70 shrink-0"></span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-ink">
+                <div class="p-3 rounded-xl bg-cream/60 border border-amber-900/10">
+                  <span class="block text-xs font-bold text-terracotta mb-1">1. Дүр дүрслэл</span>
+                  <p id="summaryFieldFigures" class="text-ink/85 leading-relaxed">-</p>
+                </div>
+                <div class="p-3 rounded-xl bg-cream/60 border border-amber-900/10">
+                  <span class="block text-xs font-bold text-terracotta mb-1">2. Өнгө ба гэрэл</span>
+                  <p id="summaryFieldColor" class="text-ink/85 leading-relaxed">-</p>
+                </div>
+                <div class="p-3 rounded-xl bg-cream/60 border border-amber-900/10">
+                  <span class="block text-xs font-bold text-terracotta mb-1">3. Зохиомж</span>
+                  <p id="summaryFieldComposition" class="text-ink/85 leading-relaxed">-</p>
+                </div>
+                <div class="p-3 rounded-xl bg-cream/60 border border-amber-900/10">
+                  <span class="block text-xs font-bold text-terracotta mb-1">4. Утга санаа</span>
+                  <p id="summaryFieldMeaning" class="text-ink/85 leading-relaxed">-</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Доод эгнээ: Багшид илгээх авсаархан хэсэг ба Үйлдлийн товчлуурууд -->
+        <div class="p-3.5 rounded-xl bg-white border border-emeraldArt/30 space-y-2.5 no-print">
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <div class="flex items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emeraldArt text-[10px] font-bold">📤 Багшид илгээх</span>
+              <span class="text-xs font-semibold text-ink">Google Form-оор дүнгээ илгээх</span>
+            </div>
+            <span class="text-[11px] text-muted">Нэр, ангиа бичээд илгээнэ үү</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+            <div class="sm:col-span-4">
+              <label for="submitStudentName" class="sr-only">Сурагчийн нэр</label>
+              <input id="submitStudentName" type="text" placeholder="Сурагчийн нэр *" class="w-full px-3 py-2 rounded-lg bg-cream/40 border border-amber-900/20 focus:border-emeraldArt outline-none text-xs" />
+            </div>
+            <div class="sm:col-span-3">
+              <label for="submitStudentClass" class="sr-only">Анги</label>
+              <input id="submitStudentClass" type="text" placeholder="Анги (Ж: 6А) *" class="w-full px-3 py-2 rounded-lg bg-cream/40 border border-amber-900/20 focus:border-emeraldArt outline-none text-xs" />
+            </div>
+            <div class="sm:col-span-5 flex gap-1.5">
+              <button id="btnSubmitToGoogleForm" onclick="submitToGoogleForm()" class="flex-1 py-2 px-3 rounded-lg bg-emeraldArt hover:bg-emerald-800 text-white font-bold text-xs shadow-xs flex items-center justify-center gap-1 transition">
+                <span>📋 Илгээх</span>
+              </button>
+              <button type="button" onclick="downloadStudentDrawing()" title="Зурсан зургаа татах" class="py-2 px-2.5 rounded-lg bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-950 font-bold text-xs flex items-center justify-center gap-1 transition shrink-0">
+                <span>⬇️ Зураг</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="submissionSuccessBanner" class="hidden p-2.5 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-950 text-xs space-y-1.5">
+            <div class="flex items-center justify-between gap-2 font-bold">
+              <span>✅ Дүн таны Google Form руу илгээгдлээ!</span>
+              <span id="submissionTimestampText" class="text-[10px] text-emerald-700 font-semibold"></span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <a id="directGoogleFormLink" href="https://docs.google.com/forms/d/e/1FAIpQLSd1X692fS7yc_sQVGsj4EG8Jua-pLPv1SUCxVX_mfvKp7fsMA/viewform" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-emeraldArt text-white font-bold text-[11px] hover:bg-emerald-800 transition">
+                <span>🔗 Google Form нээх</span>
+              </a>
+              <a id="sameTabGoogleFormLink" href="https://docs.google.com/forms/d/e/1FAIpQLSd1X692fS7yc_sQVGsj4EG8Jua-pLPv1SUCxVX_mfvKp7fsMA/viewform" target="_top" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white border border-emerald-400 text-emerald-900 font-bold text-[11px] hover:bg-emerald-100 transition">
+                <span>↗️ Энэ цонхоор нээх</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-1.5 border-t border-amber-900/10">
+            <button onclick="copySummaryToClipboard()" class="flex-1 py-2 px-3 rounded-lg bg-ink hover:bg-stone-800 text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition">
+              <span>📋 Дүнгээ хуулах</span>
+            </button>
+            <button onclick="window.print()" class="py-2 px-3 rounded-lg bg-cream hover:bg-amber-100 border border-amber-900/20 text-ink font-semibold text-xs flex items-center justify-center gap-1.5 transition">
+              <span>🖨️ Хэвлэх</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Доод хөл хэсэг -->
+  <footer class="mt-10 py-5 border-t border-amber-900/10 text-center text-xs text-muted no-print">
+    <p>УРЛАН — Ерөнхий боловсролын сургуулийн Дүрслэх урлагийн хичээлд зориулав</p>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- МОДАЛ: QR КОД ХУВААЛЦАХ / БАГШИЙН ЦЭС                      -->
+  <!-- ========================================================= -->
+  <div id="qrModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-parchment border border-amber-900/20 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-terracotta">Багшийн цэс</span>
+          <h3 class="font-serif font-bold text-lg text-ink">QR код хуваалцах</h3>
+        </div>
+        <button onclick="closeQrModal()" class="text-muted hover:text-ink text-lg font-bold px-2">✕</button>
+      </div>
+      <p class="text-xs sm:text-sm text-muted">Сурагчид гар утсаараа энэхүү QR кодыг уншуулан хичээлийн талбарт шууд нэвтэрнэ.</p>
+
+      <div class="bg-white p-4 rounded-2xl border border-amber-900/15 flex flex-col items-center justify-center">
+        <div id="qrcodeContainer" class="p-2 bg-white"></div>
+        <p id="qrUrlText" class="text-[11px] text-muted mt-2 break-all text-center max-w-xs"></p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2">
+        <button onclick="copyShareUrl()" class="flex-1 py-2.5 px-4 rounded-xl bg-ink text-white font-semibold text-xs sm:text-sm hover:bg-stone-800 transition">
+          🔗 Холбоос хуулах
+        </button>
+        <button onclick="resetAllProgress()" class="py-2.5 px-4 rounded-xl bg-rose-100 text-rose-900 font-semibold text-xs sm:text-sm hover:bg-rose-200 transition">
+          🔄 Шинээр эхлэх
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK (Бодит цагийн өгөгдлийн сан ба Нэвтрэлт) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, addDoc, doc, updateDoc, deleteDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+    const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let unsubscribeSubmissions = null;
+
+    async function initFirebase() {
+      if (!firebaseConfig) {
+        window.firebaseReady = false;
+        return;
+      }
+      try {
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        onAuthStateChanged(auth, (user) => {
+          currentUser = user;
+          window.firebaseReady = !!user;
+          if (user) {
+            startRealtimeSubmissionsListener();
+          }
+        });
+      } catch (err) {
+        window.firebaseReady = false;
+      }
+    }
+
+    function getSubmissionsCollectionRef() {
+      return collection(db, 'artifacts', appId, 'public', 'data', 'art_submissions');
+    }
+
+    function startRealtimeSubmissionsListener() {
+      if (!db || !currentUser) return;
+      if (unsubscribeSubmissions) unsubscribeSubmissions();
+
+      const colRef = getSubmissionsCollectionRef();
+      unsubscribeSubmissions = onSnapshot(colRef, (snapshot) => {
+        const list = [];
+        snapshot.forEach((docSnap) => {
+          list.push({ id: docSnap.id, ...docSnap.data() });
+        });
+        // Хамгийн сүүлд илгээснийг эхэнд нь эрэмбэлэх
+        list.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+        window.allSubmissions = list;
+        if (typeof window.onSubmissionsUpdated === 'function') {
+          window.onSubmissionsUpdated(list);
+        }
+      }, (error) => {
+        if (typeof window.showToast === 'function') {
+          window.showToast('Өгөгдлийн сантай холбогдоход алдаа гарлаа.', 'error');
+        }
+      });
+    }
+
+    window.saveSubmissionToFirestore = async function(payload) {
+      if (!db || !currentUser) {
+        throw new Error('Firebase not initialized');
+      }
+      const colRef = getSubmissionsCollectionRef();
+      const docRef = await addDoc(colRef, {
+        ...payload,
+        uid: currentUser.uid,
+        createdAt: serverTimestamp(),
+        createdAtMs: Date.now()
+      });
+      return docRef.id;
+    };
+
+    window.updateSubmissionTeacherNote = async function(docId, teacherNote) {
+      if (!db || !currentUser) return;
+      const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'art_submissions', docId);
+      await updateDoc(docRef, { teacherNote });
+    };
+
+    window.deleteSubmissionFromFirestore = async function(docId) {
+      if (!db || !currentUser) return;
+      const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'art_submissions', docId);
+      await deleteDoc(docRef);
+    };
+
+    initFirebase();
+  </script>
+
+  <script>
+    // =========================================================================
+    // 1. ТӨЛӨВ БА ӨГӨГДЛИЙН УДИРДЛАГА (State & LocalStorage)
+    // =========================================================================
+    const STORAGE_KEY = 'mongol_art_atelier_v1';
+    window.allSubmissions = [];
+    let isTeacherUnlocked = false;
+    let selectedSubmissionId = null;
+    let pendingDeleteConfirm = false;
+
+    let appState = {
+      currentStep: 1,
+      studentName: '',
+      studentClass: '',
+      artworkTitle: '',
+      artworkGenre: 'Аж байдлын зураг',
+      fieldFigures: '',
+      fieldColor: '',
+      fieldComposition: '',
+      fieldMeaning: '',
+      step1AiDone: false,
+      step1Strengths: '',
+      step1Improvements: '',
+      step1AiScore: '',
+      selfRating: 4,
+      selfChecklist: [
+        'Зургийн гол дүр ба үйл явдлыг зөв тодорхойлсон',
+        'Өнгө ба гэрлийн уур амьсгалыг тайлбарласан'
+      ],
+      selfReflection: '',
+      drawingBase64: '',
+      drawingMimeType: 'image/jpeg',
+      step2AiDone: false,
+      aiStar1: '',
+      aiStar2: '',
+      aiWish1: '',
+      peerDone: false,
+      friendName: '',
+      friendScore: 9,
+      friendBadges: ['🎨 Уран сэтгэмжтэй'],
+      friendComment: '',
+      homeworkDone: false,
+      chosenMasterpieceId: '',
+      chosenMasterpieceName: '',
+      skillLevelLabel: '',
+      homeworkReason: '',
+      homeworkSteps: []
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          appState = { ...appState, ...parsed };
+        }
+      } catch (e) {
+        // Хадгалагдсан өгөгдөл уншихад алдаа гарвал анхны утгаар үргэлжилнэ
+      }
+    }
+
+    function saveState() {
+      try {
+        // Зургийн хэт том base64 өгөгдөл localStorage дүүргэхээс сэргийлэх
+        const stateToSave = { ...appState };
+        if (stateToSave.drawingBase64 && stateToSave.drawingBase64.length > 800000) {
+          stateToSave.drawingBase64 = '';
+        }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(stateToSave));
+      } catch (e) {
+        // QuotaExceededError үед алгасна
+      }
+    }
+
+    // =========================================================================
+    // 2. GEMINI API ДУУДАХ ТУСЛАХ ФУНКЦ (Exponential Backoff)
+    // =========================================================================
+    async function callGeminiAPI(payload, maxRetries = 3) {
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+
+          const result = await response.json();
+          const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!text) {
+            throw new Error('Empty response');
+          }
+          return text;
+        } catch (err) {
+          if (attempt === maxRetries) {
+            throw err;
+          }
+          const delayMs = Math.pow(2, attempt) * 1000;
+          await new Promise(resolve => setTimeout(resolve, delayMs));
+        }
+      }
+    }
+
+    // =========================================================================
+    // 3. UI ШИНЭЧЛЭХ БА НАВИГАЦИ
+    // =========================================================================
+    function showToast(message, type = 'info') {
+      const banner = document.getElementById('toastBanner');
+      const textEl = document.getElementById('toastText');
+      textEl.textContent = message;
+
+      banner.className = 'fixed bottom-4 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92%] px-4 py-3 rounded-2xl shadow-xl border text-sm font-medium flex items-center justify-between gap-3 transition-all';
+      if (type === 'error') {
+        banner.classList.add('bg-rose-950', 'text-white', 'border-rose-700');
+      } else if (type === 'success') {
+        banner.classList.add('bg-emerald-950', 'text-white', 'border-emerald-700');
+      } else {
+        banner.classList.add('bg-ink', 'text-parchment', 'border-amber-600/40');
+      }
+      banner.classList.remove('hidden');
+
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 4500);
+    }
+
+    function hideToast() {
+      document.getElementById('toastBanner').classList.add('hidden');
+    }
+
+    function goToStep(stepNum) {
+      if (stepNum === 2 && !appState.step1AiDone) {
+        showToast('Эхлээд 1-р алхамд бүтээлээ уншиж AI зөвлөгөө аваарай.', 'info');
+        return;
+      }
+      if (stepNum === 3 && !appState.step2AiDone) {
+        showToast('Эхлээд 2-р алхамд зурсан зургаа AI-аар дүгнүүлээрэй.', 'info');
+        return;
+      }
+
+      appState.currentStep = stepNum;
+      saveState();
+
+      document.getElementById('step1Section').classList.toggle('hidden', stepNum !== 1);
+      document.getElementById('step2Section').classList.toggle('hidden', stepNum !== 2);
+      document.getElementById('step3Section').classList.toggle('hidden', stepNum !== 3);
+      document.getElementById('studentStepperBar').classList.remove('hidden');
+
+      // Stepper tab-ийн өнгө шинэчлэх
+      [1, 2, 3].forEach(num => {
+        const tab = document.getElementById(`stepTab${num}`);
+        const badge = tab.querySelector('.step-badge');
+        tab.classList.remove('bg-terracotta', 'text-white', 'border-terracotta', 'bg-white', 'text-ink', 'border-amber-900/20', 'bg-emerald-50', 'text-emeraldArt', 'border-emerald-300');
+        badge.classList.remove('bg-white', 'text-terracotta', 'bg-amber-100', 'text-ink', 'bg-emeraldArt', 'text-white');
+
+        const isCompleted = (num === 1 && appState.step1AiDone) ||
+                            (num === 2 && appState.step2AiDone && appState.peerDone) ||
+                            (num === 3 && appState.homeworkDone);
+
+        if (num === stepNum) {
+          tab.classList.add('bg-terracotta', 'text-white', 'border-terracotta');
+          badge.classList.add('bg-white', 'text-terracotta');
+        } else if (isCompleted) {
+          tab.classList.add('bg-emerald-50', 'text-emeraldArt', 'border-emerald-300');
+          badge.classList.add('bg-emeraldArt', 'text-white');
+        } else {
+          tab.classList.add('bg-white', 'text-ink', 'border-amber-900/20');
+          badge.classList.add('bg-amber-100', 'text-ink');
+        }
+      });
+
+      if (stepNum === 2) {
+        const title = appState.artworkTitle || 'Сонгосон бүтээлийн';
+        document.getElementById('step2ArtworkReminder').textContent = `“${title}” зургийн`;
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 4. АЛХАМ 1: БҮТЭЭЛ УНШИХ БА AI ЗӨВЛӨГӨӨ
+    // =========================================================================
+    function setSelfRating(val) {
+      appState.selfRating = val;
+      document.getElementById('selfRatingText').textContent = `${val} / 5 од`;
+      document.querySelectorAll('.self-star-btn').forEach(btn => {
+        const starVal = parseInt(btn.getAttribute('data-val'), 10);
+        if (starVal <= val) {
+          btn.classList.add('bg-amber-100', 'border-ochre', 'scale-105');
+          btn.classList.remove('opacity-40');
+        } else {
+          btn.classList.remove('bg-amber-100', 'border-ochre', 'scale-105');
+          btn.classList.add('opacity-40');
+        }
+      });
+    }
+
+    async function analyzeArtworkWithAI() {
+      const title = document.getElementById('artworkTitle').value.trim();
+      const genre = document.getElementById('artworkGenre').value;
+      const figures = document.getElementById('fieldFigures').value.trim();
+      const color = document.getElementById('fieldColor').value.trim();
+      const composition = document.getElementById('fieldComposition').value.trim();
+      const meaning = document.getElementById('fieldMeaning').value.trim();
+
+      if (!title) {
+        showToast('Зургийн нэрийг бичнэ үү!', 'error');
+        document.getElementById('artworkTitle').focus();
+        return;
+      }
+      if (!figures && !color && !composition && !meaning) {
+        showToast('Дүр дүрслэл, өнгө, зохиомж, утга санааны аль нэгийг заавал бичнэ үү.', 'error');
+        return;
+      }
+
+      appState.artworkTitle = title;
+      appState.artworkGenre = genre;
+      appState.fieldFigures = figures;
+      appState.fieldColor = color;
+      appState.fieldComposition = composition;
+      appState.fieldMeaning = meaning;
+
+      const btn = document.getElementById('btnAnalyzeArt');
+      const originalHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<span class="animate-pulse-soft">⏳ AI Багш чиний тэмдэглэлийг уншиж байна...</span>`;
+
+      const prompt = `Чи бол Монголын дунд сургуулийн дүрслэх урлагийн найрсаг, урам зориг өгдөг багш.
+Сурагч (${appState.studentName || 'Сурагч'}) дараах уран зургийг уншиж шинжилжээ:
+- Зургийн нэр: ${title}
+- Зургийн төрөл: ${genre}
+- 1. Дүр дүрслэл: ${figures || '(Бичээгүй)'}
+- 2. Өнгө ба гэрэл: ${color || '(Бичээгүй)'}
+- 3. Зохиомж: ${composition || '(Бичээгүй)'}
+- 4. Утга санаа: ${meaning || '(Бичээгүй)'}
+
+Сурагчийн уншсан байдалд урам өгсөн, ойлгомжтой Монгол хэлээр дүгнэлт өгнө үү.`;
+
+      const payload = {
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "OBJECT",
+            properties: {
+              strengths: { type: "STRING", description: "Сурагчийн сайн ажиглаж бичсэн талууд (2-3 өгүүлбэр)" },
+              improvements: { type: "STRING", description: "Дараагийн удаа илүү гүнзгий ажиглах, сайжруулах зөвлөгөө (2-3 өгүүлбэр)" },
+              readingBadge: { type: "STRING", description: "Жишээ нь: 'Гярхай ажиглагч', 'Утга санааг мэдрэгч', 'Өнгөний шинжээч'" }
+            },
+            required: ["strengths", "improvements", "readingBadge"]
+          }
+        }
+      };
+
+      try {
+        const rawJson = await callGeminiAPI(payload);
+        const parsed = JSON.parse(rawJson);
+
+        appState.step1Strengths = parsed.strengths;
+        appState.step1Improvements = parsed.improvements;
+        appState.step1AiScore = parsed.readingBadge || 'Гярхай уншигч';
+        appState.step1AiDone = true;
+        saveState();
+
+        renderStep1Result();
+        showToast('AI Багшийн зөвлөгөө бэлэн боллоо! Доош гүйлгэж өөрийгөө үнэлээрэй.', 'success');
+      } catch (error) {
+        // Сүлжээний саатал гарсан ч сурагчийн хичээл тасалдахгүй байх нөөц зөвлөгөө
+        appState.step1Strengths = `“${title}” (${genre}) бүтээлийн гол дүр болон өнгө, утга санааг өөрийн өнцгөөс илэрхийлж чадсан нь маш сайн байна.`;
+        appState.step1Improvements = `Зургийн наана болон алсад байрлах зохиомжийн тэнцвэр, гэрэл сүүдрийн ялгарлыг илүү нарийвчлан ажиглавал чиний уншлага улам баялаг болно.`;
+        appState.step1AiScore = 'Идэвхтэй судлаач';
+        appState.step1AiDone = true;
+        saveState();
+        renderStep1Result();
+        showToast('Зөвлөгөө бэлэн боллоо. Одоо өөрийн үнэлгээгээ хийнэ үү.', 'info');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalHtml;
+      }
+    }
+
+    function renderStep1Result() {
+      const box = document.getElementById('step1AiResult');
+      box.classList.remove('hidden');
+      document.getElementById('step1Strengths').textContent = appState.step1Strengths;
+      document.getElementById('step1Improvements').textContent = appState.step1Improvements;
+      document.getElementById('step1AiScoreBadge').textContent = `🏅 ${appState.step1AiScore}`;
+      setSelfRating(appState.selfRating || 4);
+    }
+
+    function completeStep1AndProceed() {
+      const checked = Array.from(document.querySelectorAll('.self-check:checked')).map(el => el.value);
+      appState.selfChecklist = checked;
+      appState.selfReflection = document.getElementById('selfReflectionNote').value.trim();
+      saveState();
+      goToStep(2);
+    }
+
+    // =========================================================================
+    // 5. АЛХАМ 2: ЗУРАГ ОРУУЛАХ, AI 2 ОД 1 ХҮСЭЛ БА НАЙЗЫН ОНОО
+    // =========================================================================
+    function handleDrawingUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          // Утасны өндөр нягтаршилтай зургийг хурдан илгээхийн тулд хэмжээг тохируулах
+          const canvas = document.createElement('canvas');
+          const maxDim = 900;
+          let width = img.width;
+          let height = img.height;
+
+          if (width > maxDim || height > maxDim) {
+            if (width > height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          const base64Only = dataUrl.split(',')[1];
+
+          appState.drawingBase64 = base64Only;
+          appState.drawingMimeType = 'image/jpeg';
+          saveState();
+
+          document.getElementById('uploadPlaceholder').classList.add('hidden');
+          document.getElementById('drawingPreviewWrapper').classList.remove('hidden');
+          document.getElementById('drawingPreviewImg').src = dataUrl;
+          showToast('Зураг амжилттай орлоо! Одоо AI-аар дүгнүүлээрэй.', 'success');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function evaluateDrawingWithAI() {
+      if (!appState.drawingBase64) {
+        showToast('Эхлээд зурсан зургийнхаа фото зургийг дарж оруулна уу!', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('btnEvaluateDrawing');
+      const originalHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<span class="animate-pulse-soft">🎨 AI Багш чиний зургийг ажиглаж байна...</span>`;
+
+      const prompt = `Чи бол дүрслэх урлагийн багш. Сурагч “${appState.artworkTitle || 'Уран зураг'}” (${appState.artworkGenre}) бүтээлийн гол дүрийг өөрийнхөөрөө дүрслэн зурж илгээжээ.
+Энэхүү зургийг сурган хүмүүжүүлэх “2 Од, 1 Хүсэл” (2 Stars & 1 Wish) аргаар Монгол хэлээр дүгнэнэ үү:
+- star1: Зургийн зураас, дүрслэл, хэлбэрийн 1-р сайн тал (урам өгсөн өнгө аястай)
+- star2: Бүтээлч сэтгэлгээ, өнгө эсвэл илэрхийллийн 2-р сайн тал
+- wish1: Дараагийн удаа сайжруулж анхаарах 1 эерэг санал (жишээ нь харьцаа, сүүдэр, дэвсгэр орон зай, нарийн чимэглэл гэх мэт).`;
+
+      const payload = {
+        contents: [
+          {
+            role: 'user',
+            parts: [
+              { text: prompt },
+              {
+                inlineData: {
+                  mimeType: appState.drawingMimeType || 'image/jpeg',
+                  data: appState.drawingBase64
+                }
+              }
+            ]
+          }
+        ],
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "OBJECT",
+            properties: {
+              star1: { type: "STRING" },
+              star2: { type: "STRING" },
+              wish1: { type: "STRING" }
+            },
+            required: ["star1", "star2", "wish1"]
+          }
+        }
+      };
+
+      try {
+        const rawJson = await callGeminiAPI(payload);
+        const parsed = JSON.parse(rawJson);
+
+        appState.aiStar1 = parsed.star1;
+        appState.aiStar2 = parsed.star2;
+        appState.aiWish1 = parsed.wish1;
+        appState.step2AiDone = true;
+        saveState();
+
+        renderStep2Result();
+        showToast('2 Од, 1 Хүсэл гарлаа! Одоо найздаа утсаа өгч оноо аваарай.', 'success');
+      } catch (err) {
+        appState.aiStar1 = 'Гол дүрийн ерөнхий төрх, хөдөлгөөнийг өөрийн мэдрэмжээр зоригтой буулгаж чадсан байна.';
+        appState.aiStar2 = 'Зургийн хуудсанд дүрээ тод ялгаруулж, хичээнгүйлэн зурсан нь сайшаалтай.';
+        appState.aiWish1 = 'Дараагийн удаа дүрийн гэрэл сүүдэр болон орчны жижиг деталь хэсгүүдийг нэмж тодруулбал улам амьд болно.';
+        appState.step2AiDone = true;
+        saveState();
+        renderStep2Result();
+        showToast('AI дүгнэлт бэлэн боллоо. Одоо найздаа утсаа өгнө үү!', 'info');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalHtml;
+      }
+    }
+
+    function renderStep2Result() {
+      document.getElementById('step2AiResult').classList.remove('hidden');
+      document.getElementById('peerReviewCard').classList.remove('hidden');
+      document.getElementById('aiStar1').textContent = appState.aiStar1;
+      document.getElementById('aiStar2').textContent = appState.aiStar2;
+      document.getElementById('aiWish1').textContent = appState.aiWish1;
+      updateStepperVisuals();
+    }
+
+    function updateStepperVisuals() {
+      // Идэвхтэй алхмыг хадгалж tab-уудын өнгийг шинэчлэх
+      const cur = appState.currentStep;
+      [1, 2, 3].forEach(num => {
+        const tab = document.getElementById(`stepTab${num}`);
+        const badge = tab.querySelector('.step-badge');
+        tab.classList.remove('bg-terracotta', 'text-white', 'border-terracotta', 'bg-white', 'text-ink', 'border-amber-900/20', 'bg-emerald-50', 'text-emeraldArt', 'border-emerald-300');
+        badge.classList.remove('bg-white', 'text-terracotta', 'bg-amber-100', 'text-ink', 'bg-emeraldArt', 'text-white');
+
+        const isCompleted = (num === 1 && appState.step1AiDone) ||
+                            (num === 2 && appState.step2AiDone && appState.peerDone) ||
+                            (num === 3 && appState.homeworkDone);
+
+        if (num === cur) {
+          tab.classList.add('bg-terracotta', 'text-white', 'border-terracotta');
+          badge.classList.add('bg-white', 'text-terracotta');
+        } else if (isCompleted) {
+          tab.classList.add('bg-emerald-50', 'text-emeraldArt', 'border-emerald-300');
+          badge.classList.add('bg-emeraldArt', 'text-white');
+        } else {
+          tab.classList.add('bg-white', 'text-ink', 'border-amber-900/20');
+          badge.classList.add('bg-amber-100', 'text-ink');
+        }
+      });
+    }
+
+    // Найзын үнэлгээний товч ба тэмдэгнүүд
+    function initFriendScoreButtons() {
+      const container = document.getElementById('friendScoreButtons');
+      container.innerHTML = '';
+      for (let i = 1; i <= 10; i++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = i;
+        btn.className = 'friend-score-btn py-2 rounded-xl border text-xs sm:text-sm font-bold transition';
+        btn.dataset.score = i;
+        btn.onclick = () => selectFriendScore(i);
+        container.appendChild(btn);
+      }
+      selectFriendScore(appState.friendScore || 9);
+    }
+
+    function selectFriendScore(score) {
+      appState.friendScore = score;
+      document.getElementById('friendScoreDisplay').textContent = `${score} / 10 оноо`;
+      document.querySelectorAll('.friend-score-btn').forEach(btn => {
+        const val = parseInt(btn.dataset.score, 10);
+        if (val === score) {
+          btn.className = 'friend-score-btn py-2 rounded-xl border border-lapis bg-lapis text-white text-xs sm:text-sm font-extrabold shadow-xs scale-105 transition';
+        } else {
+          btn.className = 'friend-score-btn py-2 rounded-xl border border-slate-200 bg-white text-ink hover:bg-sky-50 text-xs sm:text-sm font-bold transition';
+        }
+      });
+    }
+
+    function togglePeerBadge(btn) {
+      const isSelected = btn.getAttribute('data-selected') === 'true';
+      if (isSelected) {
+        btn.setAttribute('data-selected', 'false');
+        btn.className = 'peer-badge px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-200 bg-white text-muted transition';
+      } else {
+        btn.setAttribute('data-selected', 'true');
+        btn.className = 'peer-badge px-3 py-1.5 rounded-full text-xs font-semibold border border-sky-300 bg-sky-100 text-lapis transition';
+      }
+    }
+
+    function savePeerReview() {
+      const friendName = document.getElementById('friendNameInput').value.trim();
+      if (!friendName) {
+        showToast('Үнэлгээ өгч буй найзынхаа нэрийг бичнэ үү!', 'error');
+        document.getElementById('friendNameInput').focus();
+        return;
+      }
+
+      const badges = Array.from(document.querySelectorAll('.peer-badge[data-selected="true"]')).map(el => el.textContent.trim());
+      const comment = document.getElementById('friendCommentInput').value.trim();
+
+      appState.friendName = friendName;
+      appState.friendBadges = badges;
+      appState.friendComment = comment || 'Маш гоё зурсан байна, амжилт хүсье!';
+      appState.peerDone = true;
+      saveState();
+
+      renderSavedPeerReview();
+      updateStepperVisuals();
+      showToast(`${friendName} найзын үнэлгээ хадгалагдлаа!`, 'success');
+    }
+
+    function renderSavedPeerReview() {
+      document.getElementById('peerFormArea').classList.add('hidden');
+      document.getElementById('peerSavedSummary').classList.remove('hidden');
+
+      document.getElementById('savedFriendName').textContent = appState.friendName;
+      document.getElementById('savedFriendScore').textContent = `${appState.friendScore} / 10 оноо`;
+      document.getElementById('savedFriendComment').textContent = `“${appState.friendComment}”`;
+
+      const badgeWrap = document.getElementById('savedFriendBadges');
+      badgeWrap.innerHTML = '';
+      (appState.friendBadges || []).forEach(b => {
+        const span = document.createElement('span');
+        span.className = 'px-2.5 py-1 rounded-full bg-sky-50 border border-sky-200 text-lapis text-xs font-semibold';
+        span.textContent = b;
+        badgeWrap.appendChild(span);
+      });
+    }
+
+    function editPeerReview() {
+      document.getElementById('peerFormArea').classList.remove('hidden');
+      document.getElementById('peerSavedSummary').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 6. АЛХАМ 3: ЧАДВАРТ ТОХИРСОН ГЭРИЙН ДААЛГАВАР
+    // =========================================================================
+    async function generatePersonalizedHomework() {
+      const btn = document.getElementById('btnGenerateHomework');
+      const originalHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<span class="animate-pulse-soft">🏆 AI чиний чадварт тохирсон бүтээлийг сонгож байна...</span>`;
+
+      const prompt = `Чи бол Монголын дүрслэх урлагийн багш. Сурагчийн хичээлийн гүйцэтгэлд үндэслэн Монголын хосгүй үнэт 5 бүтээлээс үлдсэн дараах 3 бүтээлийн ЯГ НЭГИЙГ сонгож, гэрт хийх хувийн даалгавар өгнө үү:
+
+Сонгох 3 бүтээл (Зөвхөн энэ 3-аас сонго):
+1. id: "talyn_ail", name: "Талын айл" — Орон зайн алслалт, дулаан өнгөний зохицол, аж байдлын зохиомж хөгжүүлэхэд тохиромжтой.
+2. id: "baldan_gachin", name: "Балдан Гачин" (Б.Шарав) — Дүрийн сэтгэл хөдлөл, өвөрмөц царай төрх, зоримог зураас, хөрөг зургийн чадвар хөгжүүлэхэд тохиромжтой.
+3. id: "uvgun_khuurch", name: "Өвгөн хуурч" (Ү.Ядамсүрэн) — Монгол зургийн нарийн арга барил, үндэсний хээ угалз, бэлгэдэл, өнгөний нарийн зохицлыг хөгжүүлэхэд тохиромжтой.
+
+Сурагчийн мэдээлэл:
+- Нэр: ${appState.studentName || 'Сурагч'}
+- Уншсан бүтээл: ${appState.artworkTitle} (${appState.artworkGenre})
+- Өөрийн үнэлгээ: ${appState.selfRating}/5 од
+- AI зургийн дүгнэлт (2 Од): ${appState.aiStar1} | ${appState.aiStar2}
+- AI сайжруулах санал (1 Хүсэл): ${appState.aiWish1}
+- Найзын өгсөн оноо: ${appState.friendScore}/10 (${appState.friendComment})
+
+Сурагчийн "1 Хүсэл" буюу сайжруулах хэрэгцээнд яг нийцүүлэн 3 бүтээлийн нэгийг сонгож, гэрт хийх 3-4 тодорхой алхамтай бүтээлч даалгавар зохионо уу.`;
+
+      const payload = {
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "OBJECT",
+            properties: {
+              masterpieceId: {
+                type: "STRING",
+                enum: ["talyn_ail", "baldan_gachin", "uvgun_khuurch"]
+              },
+              masterpieceName: { type: "STRING" },
+              skillLevel: { type: "STRING", description: "Жишээ: 'Ахисан түвшин', 'Бүтээлч хөгжүүлэгч', 'Уран сэтгэмжтэй зураач'" },
+              reason: { type: "STRING", description: "Яагаад энэ бүтээлийг сурагчийн чадвар ба 1 хүсэлд тохируулан сонгосон тайлбар" },
+              steps: {
+                type: "ARRAY",
+                items: { type: "STRING" },
+                description: "Гэрт хийх 3-4 алхамчилсан даалгавар"
+              }
+            },
+            required: ["masterpieceId", "masterpieceName", "skillLevel", "reason", "steps"]
+          }
+        }
+      };
+
+      const nameMap = {
+        talyn_ail: 'Талын айл',
+        baldan_gachin: 'Балдан Гачин',
+        uvgun_khuurch: 'Өвгөн хуурч'
+      };
+
+      try {
+        const rawJson = await callGeminiAPI(payload);
+        const parsed = JSON.parse(rawJson);
+
+        appState.chosenMasterpieceId = parsed.masterpieceId;
+        appState.chosenMasterpieceName = nameMap[parsed.masterpieceId] || parsed.masterpieceName;
+        appState.skillLevelLabel = parsed.skillLevel;
+        appState.homeworkReason = parsed.reason;
+        appState.homeworkSteps = parsed.steps;
+        appState.homeworkDone = true;
+        saveState();
+
+        renderHomeworkResult();
+        updateStepperVisuals();
+        showToast(`“${appState.chosenMasterpieceName}” бүтээл дээр суурилсан даалгавар бэлэн боллоо!`, 'success');
+      } catch (err) {
+        // Нөөц логик: Найзын оноо ба өөрийн үнэлгээнээс хамааран 3 бүтээлээс сонгох
+        let fallbackId = 'talyn_ail';
+        if (appState.friendScore >= 9 && appState.selfRating >= 4) {
+          fallbackId = 'uvgun_khuurch';
+        } else if (appState.friendScore >= 7) {
+          fallbackId = 'baldan_gachin';
+        }
+
+        appState.chosenMasterpieceId = fallbackId;
+        appState.chosenMasterpieceName = nameMap[fallbackId];
+        appState.skillLevelLabel = 'Бүтээлч хөгжүүлэгч';
+        appState.homeworkReason = `Чиний “${appState.artworkTitle}” бүтээлийг уншсан дүгнэлт болон AI-аас өгсөн “${appState.aiWish1}” зөвлөгөөг хөгжүүлэхэд “${nameMap[fallbackId]}” хосгүй үнэт бүтээл хамгийн тохиромжтой байна.`;
+        appState.homeworkSteps = [
+          `“${nameMap[fallbackId]}” бүтээлийн эх зургийг сайтар ажиглаж, гол дүр ба орчны харьцааг харьцуулан харна уу.`,
+          `А4 хэмжээтэй зургийн цаасан дээр харандаагаар ерөнхий зохиомжийн таталбар хийнэ үү.`,
+          `AI багшийн өгсөн “1 Хүсэл” зөвлөгөөний дагуу гэрэл сүүдэр, өнгөний ялгарлыг тодруулан будна уу.`,
+          `Дараагийн хичээл дээр зурсан бүтээлээ авчирч ангийнхандаа танилцуулаарай.`
+        ];
+        appState.homeworkDone = true;
+        saveState();
+
+        renderHomeworkResult();
+        updateStepperVisuals();
+        showToast('Гэрийн даалгавар бэлэн боллоо!', 'info');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalHtml;
+      }
+    }
+
+    function renderHomeworkResult() {
+      // 3 бүтээлийн картаас сонгогдсоныг тодруулах
+      document.querySelectorAll('.masterpiece-card').forEach(card => {
+        card.classList.remove('ring-2', 'ring-terracotta', 'bg-amber-50/70', 'scale-[1.02]');
+      });
+      const activeCard = document.getElementById(`masterCard_${appState.chosenMasterpieceId}`);
+      if (activeCard) {
+        activeCard.classList.add('ring-2', 'ring-terracotta', 'bg-amber-50/70', 'scale-[1.02]');
+      }
+
+      const resultBox = document.getElementById('homeworkResultCard');
+      resultBox.classList.remove('hidden');
+
+      document.getElementById('chosenMasterpieceName').textContent = appState.chosenMasterpieceName;
+      document.getElementById('skillLevelBadge').textContent = appState.skillLevelLabel;
+      document.getElementById('homeworkReason').textContent = appState.homeworkReason;
+      document.getElementById('studentSummaryMeta').textContent = 'Хувийн үнэлгээний тайлан';
+
+      const list = document.getElementById('homeworkStepsList');
+      list.innerHTML = '';
+      (appState.homeworkSteps || []).forEach(stepText => {
+        const li = document.createElement('li');
+        li.className = 'leading-relaxed';
+        li.textContent = stepText;
+        list.appendChild(li);
+      });
+
+      // Амжилтын карт бөглөх
+      document.getElementById('summaryArtName').textContent = appState.artworkTitle || '-';
+      document.getElementById('summarySelfStars').textContent = `${appState.selfRating} / 5 ⭐`;
+      document.getElementById('summaryPeerScore').textContent = appState.peerDone ? `${appState.friendScore} / 10 (${appState.friendName})` : 'Үнэлээгүй';
+      document.getElementById('summaryMasterpiece').textContent = appState.chosenMasterpieceName;
+
+      // Бүтээл уншсан тэмдэглэлийн дэлгэрэнгүй
+      document.getElementById('summaryArtGenreBadge').textContent = appState.artworkGenre || '';
+      document.getElementById('summaryArtTitleAndGenre').textContent = `${appState.artworkTitle || '-'} (${appState.artworkGenre || '-'})`;
+      document.getElementById('summaryFieldFigures').textContent = appState.fieldFigures || 'Бичээгүй';
+      document.getElementById('summaryFieldColor').textContent = appState.fieldColor || 'Бичээгүй';
+      document.getElementById('summaryFieldComposition').textContent = appState.fieldComposition || 'Бичээгүй';
+      document.getElementById('summaryFieldMeaning').textContent = appState.fieldMeaning || 'Бичээгүй';
+
+      if (appState.studentName) document.getElementById('submitStudentName').value = appState.studentName;
+      if (appState.studentClass) document.getElementById('submitStudentClass').value = appState.studentClass;
+    }
+
+    // =========================================================================
+    // 7. БАГШИД ИЛГЭЭХ БА БАГШИЙН ХЯНАХ САМБАР (FIRESTORE)
+    // =========================================================================
+    function compressBase64ForFirestore(base64Str, mimeType = 'image/jpeg') {
+      return new Promise((resolve) => {
+        if (!base64Str) {
+          resolve('');
+          return;
+        }
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxDim = 560;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL('image/jpeg', 0.68));
+        };
+        img.onerror = () => resolve('');
+        img.src = `data:${mimeType};base64,${base64Str}`;
+      });
+    }
+
+    async function submitWorkToTeacher() {
+      const sName = document.getElementById('submitStudentName').value.trim();
+      const sClass = document.getElementById('submitStudentClass').value.trim().toUpperCase();
+
+      if (!sName) {
+        showToast('Өөрийн нэрийг бичнэ үү!', 'error');
+        document.getElementById('submitStudentName').focus();
+        return;
+      }
+      return submitToGoogleForm();
+    }
+
+    async function submitToGoogleForm() {
+      const sName = document.getElementById('submitStudentName').value.trim();
+      const sClass = document.getElementById('submitStudentClass').value.trim().toUpperCase();
+
+      if (!sName) {
+        showToast('Өөрийн нэрийг бичнэ үү!', 'error');
+        document.getElementById('submitStudentName').focus();
+        return;
+      }
+      if (!sClass) {
+        showToast('Ангиа бичнэ үү! (Жишээ: 6А)', 'error');
+        document.getElementById('submitStudentClass').focus();
+        return;
+      }
+
+      appState.studentName = sName;
+      appState.studentClass = sClass;
+      saveState();
+
+      // Багшийн хянах самбар руу давхар хадгалах (хэрэв Firebase идэвхтэй бол)
+      try {
+        if (typeof window.saveSubmissionToFirestore === 'function' && window.firebaseReady) {
+          const compressedImage = await compressBase64ForFirestore(appState.drawingBase64, appState.drawingMimeType);
+          await window.saveSubmissionToFirestore({
+            studentName: sName,
+            className: sClass,
+            artworkTitle: appState.artworkTitle || '-',
+            artworkGenre: appState.artworkGenre || '-',
+            analysis: {
+              character: appState.fieldFigures || '',
+              colorLight: appState.fieldColor || '',
+              composition: appState.fieldComposition || '',
+              meaning: appState.fieldMeaning || ''
+            },
+            aiReadingFeedback: {
+              strengths: appState.step1Strengths || '',
+              improvements: appState.step1Improvements || '',
+              badge: appState.step1AiScore || ''
+            },
+            selfRating: appState.selfRating || 0,
+            drawingImage: compressedImage,
+            twoStarsOneWish: {
+              star1: appState.aiStar1 || '',
+              star2: appState.aiStar2 || '',
+              wish1: appState.aiWish1 || ''
+            },
+            peerScore: appState.peerDone ? (appState.friendScore || 0) : 0,
+            peerFriendName: appState.friendName || '',
+            peerBadge: (appState.friendBadges || []).join(', '),
+            peerComment: appState.friendComment || '',
+            assignedHomework: appState.chosenMasterpieceName || '-',
+            skillLevel: appState.skillLevelLabel || '',
+            teacherNote: ''
+          });
+        }
+      } catch (err) {
+        // Firestore саатсан ч Google Form руу шууд шилжинэ
+      }
+
+      // Google Form-ийн урьдчилан бөглөх өгөгдлийг бэлтгэх
+      const baseFormUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSd1X692fS7yc_sQVGsj4EG8Jua-pLPv1SUCxVX_mfvKp7fsMA/viewform?usp=pp_url';
+
+      const entryStudentInfo = `${sName} — ${sClass}`;
+      const entryArtworkInfo = `${appState.artworkTitle || '-'} (${appState.artworkGenre || '-'})`;
+      const entryReadingNotes = [
+        `1. Дүр дүрслэл: ${appState.fieldFigures || '-'}`,
+        `2. Өнгө ба гэрэл: ${appState.fieldColor || '-'}`,
+        `3. Зохиомж: ${appState.fieldComposition || '-'}`,
+        `4. Утга санаа: ${appState.fieldMeaning || '-'}`
+      ].join('\n');
+
+      const entryAiFeedback = [
+        `[Бүтээл уншсан AI зөвлөгөө]`,
+        `Сайн тал: ${appState.step1Strengths || '-'}`,
+        `Сайжруулах: ${appState.step1Improvements || '-'}`,
+        `[Зургийн 2 Од, 1 Хүсэл]`,
+        `1-р Од: ${appState.aiStar1 || '-'}`,
+        `2-р Од: ${appState.aiStar2 || '-'}`,
+        `1 Хүсэл: ${appState.aiWish1 || '-'}`
+      ].join('\n');
+
+      const badgesText = (appState.friendBadges || []).join(', ');
+      const entryRatings = `Өөрийн үнэлгээ: ${appState.selfRating || 0}/5 од | Найзын оноо: ${appState.peerDone ? `${appState.friendScore}/10 (${appState.friendName}${badgesText ? ' - ' + badgesText : ''})` : 'Үнэлээгүй'}`;
+
+      const entryHomework = `${appState.chosenMasterpieceName || '-'} (${appState.skillLevelLabel || 'Хувийн даалгавар'})`;
+
+      const formFields = {
+        'entry.1466779139': entryStudentInfo,
+        'entry.1774987569': entryArtworkInfo,
+        'entry.1496052727': entryReadingNotes,
+        'entry.1302990231': entryAiFeedback,
+        'entry.986345054': entryRatings,
+        'entry.336287711': entryHomework
+      };
+
+      const queryParams = Object.entries(formFields)
+        .map(([k, v]) => `${k}=${encodeURIComponent(v)}`)
+        .join('&');
+
+      const prefilledUrl = `${baseFormUrl}&${queryParams}`;
+
+      // 1) Далд хэлбэрээр Google Form руу шууд бичлэг илгээх (Responses руу шууд орно)
+      try {
+        const formBody = new URLSearchParams(formFields);
+        fetch('https://docs.google.com/forms/d/e/1FAIpQLSd1X692fS7yc_sQVGsj4EG8Jua-pLPv1SUCxVX_mfvKp7fsMA/formResponse', {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: formBody.toString()
+        }).catch(() => {});
+      } catch (e) {}
+
+      // 2) Шууд дарах линкүүдийг шинэчлэх
+      const directLinkEl = document.getElementById('directGoogleFormLink');
+      const sameTabLinkEl = document.getElementById('sameTabGoogleFormLink');
+      if (directLinkEl) directLinkEl.href = prefilledUrl;
+      if (sameTabLinkEl) sameTabLinkEl.href = prefilledUrl;
+
+      const nowStr = new Date().toLocaleTimeString('mn-MN', { hour: '2-digit', minute: '2-digit' });
+      document.getElementById('submissionTimestampText').textContent = `${nowStr} цаг`;
+      document.getElementById('submissionSuccessBanner').classList.remove('hidden');
+
+      // 3) Шинэ цонх нээхийг оролдох
+      const popup = window.open(prefilledUrl, '_blank', 'noopener,noreferrer');
+      if (!popup || popup.closed || typeof popup.closed === 'undefined') {
+        showToast('Дүн илгээгдлээ! Хэрэв Form нээгдээгүй бол доорх ногоон "Google Form нээх" линк дээр дарна уу.', 'success');
+      } else {
+        showToast('Таны бүх тэмдэглэл, оноо автоматаар бөглөгдлөө! Google Form дээр Submit товчийг дараарай.', 'success');
+      }
+    }
+
+    function downloadStudentDrawing() {
+      if (!appState.drawingBase64) {
+        showToast('Татах зураг олдсонгүй. Эхлээд 2-р алхамд зургаа оруулна уу.', 'error');
+        return;
+      }
+      const link = document.createElement('a');
+      const sName = (document.getElementById('submitStudentName').value.trim() || 'Suragch').replace(/\s+/g, '_');
+      link.href = `data:${appState.drawingMimeType || 'image/jpeg'};base64,${appState.drawingBase64}`;
+      link.download = `${sName}_zurag.jpg`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('Зурсан зураг таны төхөөрөмжид татагдлаа!', 'success');
+    }
+
+    // =========================================================================
+    // 8. ХУУЛАХ, QR КОД БА СУРАГЧИЙН МОДАЛ
+    // =========================================================================
+    // 7. ХУУЛАХ, QR КОД БА СУРАГЧИЙН МОДАЛ
+    // =========================================================================
+    function copyTextFallback(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Амжилттай хууллаа!', 'success');
+      } catch (err) {
+        showToast('Хуулах боломжгүй байна.', 'error');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function copySummaryToClipboard() {
+      const summary = [
+        `🎨 УРЛАН — Дүрслэх урлагийн хичээлийн тайлан`,
+        `🖼️ Уншсан бүтээл: ${appState.artworkTitle} (${appState.artworkGenre})`,
+        `📖 Бүтээл уншсан тэмдэглэл:`,
+        `   • Дүр дүрслэл: ${appState.fieldFigures || '-'}`,
+        `   • Өнгө ба гэрэл: ${appState.fieldColor || '-'}`,
+        `   • Зохиомж: ${appState.fieldComposition || '-'}`,
+        `   • Утга санаа: ${appState.fieldMeaning || '-'}`,
+        `⭐ Өөрийн үнэлгээ: ${appState.selfRating}/5 од`,
+        `✨ AI 2 Од: 1) ${appState.aiStar1} 2) ${appState.aiStar2}`,
+        `🌠 AI 1 Хүсэл: ${appState.aiWish1}`,
+        `🤝 Найзын үнэлгээ: ${appState.friendName || '-'} — ${appState.friendScore}/10 оноо`,
+        `🏆 Гэрийн даалгавар (Хосгүй үнэт бүтээл): ${appState.chosenMasterpieceName}`
+      ].join('\n');
+
+      copyTextFallback(summary);
+    }
+
+    let qrInstance = null;
+    function openQrModal() {
+      const modal = document.getElementById('qrModal');
+      modal.classList.remove('hidden');
+
+      const currentUrl = window.location.href;
+      document.getElementById('qrUrlText').textContent = currentUrl;
+
+      const container = document.getElementById('qrcodeContainer');
+      container.innerHTML = '';
+      if (typeof QRCode !== 'undefined') {
+        qrInstance = new QRCode(container, {
+          text: currentUrl,
+          width: 180,
+          height: 180,
+          colorDark: "#24201D",
+          colorLight: "#FFFFFF",
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      }
+    }
+
+    function closeQrModal() {
+      document.getElementById('qrModal').classList.add('hidden');
+    }
+
+    function copyShareUrl() {
+      copyTextFallback(window.location.href);
+    }
+
+    function resetAllProgress() {
+      localStorage.removeItem(STORAGE_KEY);
+      window.location.reload();
+    }
+
+    // =========================================================================
+    // 8. ХУУДАС АЧААЛАХ ҮЕИЙН СЭРГЭЭЛТ
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      initFriendScoreButtons();
+
+      // Алхам 1-ийн утгуудыг сэргээх
+      if (appState.artworkTitle) document.getElementById('artworkTitle').value = appState.artworkTitle;
+      if (appState.artworkGenre) document.getElementById('artworkGenre').value = appState.artworkGenre;
+      if (appState.fieldFigures) document.getElementById('fieldFigures').value = appState.fieldFigures;
+      if (appState.fieldColor) document.getElementById('fieldColor').value = appState.fieldColor;
+      if (appState.fieldComposition) document.getElementById('fieldComposition').value = appState.fieldComposition;
+      if (appState.fieldMeaning) document.getElementById('fieldMeaning').value = appState.fieldMeaning;
+      if (appState.selfReflection) document.getElementById('selfReflectionNote').value = appState.selfReflection;
+
+      if (appState.step1AiDone) {
+        renderStep1Result();
+      }
+
+      // Алхам 2-ийн утгуудыг сэргээх
+      if (appState.drawingBase64) {
+        document.getElementById('uploadPlaceholder').classList.add('hidden');
+        document.getElementById('drawingPreviewWrapper').classList.remove('hidden');
+        document.getElementById('drawingPreviewImg').src = `data:${appState.drawingMimeType};base64,${appState.drawingBase64}`;
+      }
+      if (appState.step2AiDone) {
+        renderStep2Result();
+      }
+      if (appState.peerDone) {
+        document.getElementById('friendNameInput').value = appState.friendName;
+        document.getElementById('friendCommentInput').value = appState.friendComment;
+        renderSavedPeerReview();
+      }
+
+      // Алхам 3-ийн утгуудыг сэргээх
+      if (appState.homeworkDone) {
+        renderHomeworkResult();
+      }
+
+      goToStep(appState.currentStep || 1);
+    });
+  </script>
+</body>
+</html>
